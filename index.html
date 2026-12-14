@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Matlab</title>
+  <title>MATLAB Numerical Analysis Codes</title>
   <style>
     :root {
       --bg: #f6f8f7;
@@ -170,10 +170,10 @@
 </head>
 <body>
   <div class="container">
-    <!-- <header>
+    <header>
       <h1>MATLAB Numerical Analysis Codes</h1>
-      <p>Click any method name or copy button to copy its exact MATLAB code.</p>
-    </header> -->
+      <p>Click any method name or Copy button, paste into a MATLAB script, and press Run.</p>
+    </header>
 
     <nav class="quick-nav" aria-label="Quick copy methods">
       <button class="quick-btn" type="button" data-target="modified-euler">Modified Euler Method</button>
@@ -193,19 +193,22 @@
         </div>
         <button class="copy-btn" type="button" data-target="modified-euler">Copy</button>
       </div>
-      <pre><code>function yn = Modified_Euler(f, x0, y0, xn, h)
+      <pre><code>yn = Modified_Euler(@(x,y)x^2*y-1, 0, 1, 1, 0.1)
+
+function yn = Modified_Euler(f, x0, y0, xn, h)
 n=(xn-x0)/h;
 x=zeros(1,n+1);
 y_pred=zeros(1,n+1);
 y=zeros(1,n+1);
-x(1)=x0
-y(1)=y0
+x(1)=x0;
+y(1)=y0;
 for i=1:n
 x(i+1)=x(i)+h;
 y_pred(i+1)=y(i)+h*f(x(i),y(i));
 y(i+1)=y(i)+h/2*(f(x(i),y(i))+f(x(i+1),y_pred(i+1)));
 end
-yn=[x' y']</code></pre>
+yn=[x' y'];
+end</code></pre>
     </section>
 
     <section class="card" id="false-position">
@@ -216,15 +219,18 @@ yn=[x' y']</code></pre>
         </div>
         <button class="copy-btn" type="button" data-target="false-position">Copy</button>
       </div>
-      <pre><code>function c = FalsePosition(f,a,b,tol)
+      <pre><code>root = FalsePosition(@(x)x^3-x-1, 1, 2, 10^-5)
+
+function c = FalsePosition(f,a,b,tol)
 c=b-(b-a)/(f(b)-f(a))*f(b);
 while abs(f(c))&gt;tol
 if f(c)*f(b)&lt;0
-a=c,
+a=c;
 else
 b=c;
 end
 c=b-(b-a)/(f(b)-f(a))*f(b);
+end
 end</code></pre>
     </section>
 
@@ -236,17 +242,20 @@ end</code></pre>
         </div>
         <button class="copy-btn" type="button" data-target="rk2">Copy</button>
       </div>
-      <pre><code>function yn = RK2(f, x0, y0, xn, h)
+      <pre><code>yn = RK2(@(x,y)x^2*y-1, 0, 1, 1, 0.1)
+
+function yn = RK2(f, x0, y0, xn, h)
 n=(xn-x0)/h;
-x=zeros(1,n+1)
-y=zeros(1,n+1)
-x(1)=x0
+x=zeros(1,n+1);
+y=zeros(1,n+1);
+x(1)=x0;
 y(1)=y0;
 for i=1:n
 K1=h*f(x(i), y(i));
 K2=h*f(x(i)+h, y(i)+K1);
 x(i+1)=x(i)+h;
 y(i+1)=y(i)+1/2*(K1+K2);
+end
 yn=[x' y'];
 end</code></pre>
     </section>
@@ -259,14 +268,17 @@ end</code></pre>
         </div>
         <button class="copy-btn" type="button" data-target="trapezoidal">Copy</button>
       </div>
-      <pre><code>function I = Trapezoidal(f,x0,xn,h)
-n=(xn-x0)/h
+      <pre><code>Value = Trapezoidal(@(x)exp(x), 0, 1, 0.01)
+
+function I = Trapezoidal(f,x0,xn,h)
+n=(xn-x0)/h;
 s=0;
 for i=1:n-1
-x=x0+i*h
-s=s+f(x)
+x=x0+i*h;
+s=s+f(x);
 end
-I=(h/2)*(f(x0)+f(xn)+2*s)</code></pre>
+I=(h/2)*(f(x0)+f(xn)+2*s);
+end</code></pre>
     </section>
 
     <section class="card" id="simpson">
@@ -277,19 +289,22 @@ I=(h/2)*(f(x0)+f(xn)+2*s)</code></pre>
         </div>
         <button class="copy-btn" type="button" data-target="simpson">Copy</button>
       </div>
-      <pre><code>function V = Simpson(f,x0,xn,n)
-h=(xn-x0)/n
+      <pre><code>Value = Simpson(@(x)exp(x), 0, 1, 100)
+
+function V = Simpson(f,x0,xn,n)
+h=(xn-x0)/n;
 s1=0;
 for i=1:2:n-1
 x=x0+i*h;
-s1=s1+f(x)
+s1=s1+f(x);
 end
-s2=0
+s2=0;
 for i=2:2:n-2
 x=x0+i*h;
 s2=s2+f(x);
 end
-V=(h/3)*(f(x0)+f(xn)+4*s1+2*s2)</code></pre>
+V=(h/3)*(f(x0)+f(xn)+4*s1+2*s2);
+end</code></pre>
     </section>
 
     <section class="card" id="lagrange">
@@ -300,7 +315,9 @@ V=(h/3)*(f(x0)+f(xn)+4*s1+2*s2)</code></pre>
         </div>
         <button class="copy-btn" type="button" data-target="lagrange">Copy</button>
       </div>
-      <pre><code>function Pn = Lagrange(X,Y,c)
+      <pre><code>Pn = Lagrange([1 3 4 5 6], [1 27 64 125 216], 2.5)
+
+function Pn = Lagrange(X,Y,c)
 n = length(Y); L =zeros;
 for i=1:n
 L(i)=1;
@@ -314,6 +331,7 @@ array2table(L)
 Pn=0;
 for i=1:n
 Pn=Pn+L(i)*Y(i);
+end
 end</code></pre>
     </section>
 
@@ -325,11 +343,14 @@ end</code></pre>
         </div>
         <button class="copy-btn" type="button" data-target="newton">Copy</button>
       </div>
-      <pre><code>function x1 = Newton(f,df,x0,tol)
-x1=x0-f(x0)/df(x0)
+      <pre><code>root = Newton(@(x)cos(x)-x, @(x)-sin(x)-1, pi/4, 10^-5)
+
+function x1 = Newton(f,df,x0,tol)
+x1=x0-f(x0)/df(x0);
 while abs(x1-x0)&gt;tol
 x0=x1;
 x1=x0-f(x0)/df(x0);
+end
 end</code></pre>
     </section>
   </div>
